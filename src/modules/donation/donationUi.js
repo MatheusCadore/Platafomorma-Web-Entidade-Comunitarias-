@@ -1,5 +1,6 @@
 export function appendItens(items) {
   const content = document.querySelector("#donations-content");
+  content.innerHTML = "";
   
   const div = document.createElement("div");
   div.classList.add("row", "g-3", "mb-4");

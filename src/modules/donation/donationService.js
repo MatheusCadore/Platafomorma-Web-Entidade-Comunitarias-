@@ -41,15 +41,21 @@ const needs = [
   },
 ];
 
-const get = (term = "", prioridade = "Todas") => {
+const get = (term = "", prioridade = "todas") => {
   const search = term.toLowerCase().trim();
+  const status = prioridade.toLowerCase().trim();
 
-  return needs.filter(
-    (item) =>
+  return needs.filter((item) => {
+    const correspondeBusca =
       item.nome.toLowerCase().includes(search) ||
-      item.categoria.toLowerCase().includes(search) ||
-      item.prioridade.toLowerCase.includes(prioridade.toLowerCase),
-  );
+      item.categoria.toLowerCase().includes(search);
+
+    const correspondePrioridade =
+      prioridade === "todas" ||
+      item.prioridade.toLowerCase().includes(status);
+
+    return correspondeBusca && correspondePrioridade;
+  });
 };
 
 export { get };
